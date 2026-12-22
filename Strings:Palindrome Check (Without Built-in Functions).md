@@ -1,39 +1,30 @@
-# Module-3
-# 🧹 Strings-Remove Nth Index Character from a String
+# Strings-Palindrome Check in Python (Without Built-in Functions)
 
 ## 🎯 Aim
-To write a Python program that accepts a string and removes the character at a specified index.
+To write a Python program to check whether the string `"google"` is a **palindrome** or not, without using built-in palindrome checking functions.
 
 ## 🧠 Algorithm
-1. Define a function named `remove` that takes the input string as an argument.
-2. Read the index `n` from the user input.
-3. Initialize an empty string `a` to store the new string.
-4. Iterate over each index of the string using a `for` loop.
-5. Check if the current index `i` is not equal to `n`.
-6. If `i != n`, append the character at index `i` to string `a`.
-7. After the loop, return the modified string `a`.
-8. Print the final result.
+1. Assign the string `"google"` to a variable.
+2. Reverse the string manually using slicing (`[::-1]`).
+3. Compare the original string with the reversed string.
+   - If they are equal, print that the string is a palindrome.
+   - Otherwise, print that it is not a palindrome.
+4. Execute the program.
 
-## 💻 Program
+## 🧾 Program
 ```
-def remove(s):
-    n = int(input("Enter the index to remove: "))
-    a = ""
-    for i in range(len(s)):
-        if i != n:
-            a += s[i]
-    return a
+text = "google"
+reversed_text = text[::-1]
 
-text = input("Enter a string: ")
-result = remove(text)
-print("Modified string:", result)
+if text == reversed_text:
+    print(f'"{text}" is a palindrome.')
+else:
+    print(f'"{text}" is not a palindrome.')
 ```
 
 ## Output
 ```
-Enter a string: python
-Enter the index to remove: 2
-Modified string: pyhon
+"google" is not a palindrome.
 ```
 ## Result
-The program defines remove(s), skips the character at index n using i != n, and returns the new string (pyhon for "python" at index 2).
+Reversing "google" with [::-1] yields "elgoog", which does not equal "google", so the program reports that it is not a palindrome.
